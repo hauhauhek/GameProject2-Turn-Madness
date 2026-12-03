@@ -10,7 +10,7 @@ public class obrona : MonoBehaviour
     public GameObject czerwatak;
     public GameObject niebatak;
     
-    
+
     // Start is called before the first frame update
     void Start()
     {
@@ -31,6 +31,7 @@ public class obrona : MonoBehaviour
 
     public void ZadajObrazenia(float hp, Transform gracz)
     {
+        
         if (!cel.ContainsKey(gracz))
             cel[gracz] = gracz.localScale.x;
 
@@ -38,6 +39,8 @@ public class obrona : MonoBehaviour
 
         if (!animacje.ContainsKey(gracz) || animacje[gracz] == null)
             animacje[gracz] = StartCoroutine(Doganiaj(gracz));
+        
+
     }
 
     IEnumerator Doganiaj(Transform gracz)
